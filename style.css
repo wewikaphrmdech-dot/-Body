@@ -1,0 +1,727 @@
+/* ==========================================================================
+   Body Scent — Premium Minimal Theme
+   โทน: ขาว-ครีม-เบจเข้ม + ทอง/บรอนซ์อ่อน | Serif + Sans | เส้นบาง | โปร่ง
+   ========================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+Thai:wght@300;400;500&family=Noto+Sans+Thai:wght@300;400;500&display=swap");
+
+/* ---------- 1. Design tokens ---------- */
+:root {
+  /* Base palette */
+  --white: #fdfcfa;
+  --cream: #f6f1e9;
+  --cream-deep: #ece4d6;
+  --beige: #c9b99f;
+  --beige-dark: #7a6a56;
+  --ink: #2c2620;          /* ตัวอักษรหลัก น้ำตาลเข้มนุ่ม ไม่ใช่ดำสนิท */
+  --ink-soft: #6b6155;
+
+  /* Accent: ทอง/บรอนซ์อ่อน */
+  --gold: #b08d57;
+  --gold-soft: #cdb48a;
+  --gold-deep: #8f6f3e;
+
+  /* Lines */
+  --line: rgba(44, 38, 32, 0.22);
+  --line-soft: rgba(44, 38, 32, 0.12);
+
+  /* Mood accents — ใช้เป็นจุดเล็กๆ เท่านั้น */
+  --mood-fresh: #2f4a3a;      /* เขียวเข้ม */
+  --mood-sweet: #7b5d8c;      /* ม่วงกลาง */
+  --mood-confident: #3b4a5a;  /* น้ำเงินเทาเข้ม */
+  --mood-romance: #c47a7a;    /* แดงอ่อน */
+
+  /* Type */
+  --font-display: "Cormorant Garamond", "Noto Serif Thai", Georgia, serif;
+  --font-body: "Noto Sans Thai", "Helvetica Neue", Arial, sans-serif;
+  --font-serif-body: "Noto Serif Thai", Georgia, serif;
+
+  /* Spacing scale */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --space-5: 4rem;
+  --space-6: 6rem;
+  --space-7: 9rem;
+
+  --container: 1120px;
+  --radius: 2px;
+  --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+/* ---------- 2. Reset & base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--white);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 1rem;
+  line-height: 1.9;
+  letter-spacing: 0.01em;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+::selection {
+  background: var(--gold-soft);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 1px solid var(--gold-deep);
+  outline-offset: 4px;
+}
+
+/* ---------- 3. Typography ---------- */
+h1,
+h2,
+h3,
+h4 {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+
+h1 {
+  font-size: clamp(2.4rem, 5.5vw, 4.25rem);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+  font-weight: 400;
+}
+
+h3 {
+  font-size: 1.35rem;
+}
+
+p {
+  margin: 0 0 var(--space-3);
+  max-width: 62ch;
+  color: var(--ink-soft);
+}
+
+.lead {
+  font-family: var(--font-serif-body);
+  font-size: 1.125rem;
+  font-weight: 300;
+  line-height: 2;
+}
+
+.small {
+  font-size: 0.875rem;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.text-center p {
+  margin-inline: auto;
+}
+
+/* เส้นทองสั้นใต้หัวข้อ */
+.rule {
+  display: block;
+  width: 48px;
+  height: 1px;
+  margin: var(--space-3) 0;
+  background: var(--gold);
+  border: 0;
+}
+
+.text-center .rule {
+  margin-inline: auto;
+}
+
+/* ---------- 4. Layout ---------- */
+.container {
+  width: min(100% - 3rem, var(--container));
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: var(--space-6);
+}
+
+.section--cream {
+  background: var(--cream);
+}
+
+.section--deep {
+  background: var(--beige-dark);
+  color: var(--cream);
+}
+
+.section--deep h1,
+.section--deep h2,
+.section--deep h3,
+.section--deep p {
+  color: var(--cream);
+}
+
+.section-head {
+  margin-bottom: var(--space-5);
+}
+
+.grid {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.grid--2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.grid--3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.grid--4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-5);
+  align-items: center;
+}
+
+/* ---------- 5. Header & navigation ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(253, 252, 250, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 76px;
+}
+
+.logo {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+}
+
+.nav {
+  display: flex;
+  gap: var(--space-4);
+  font-size: 0.9rem;
+}
+
+.nav a {
+  padding-block: 4px;
+  color: var(--ink-soft);
+  border-bottom: 1px solid transparent;
+  transition: color 0.3s var(--ease), border-color 0.3s var(--ease);
+}
+
+.nav a:hover,
+.nav a[aria-current="page"] {
+  color: var(--ink);
+  border-bottom-color: var(--gold);
+}
+
+/* ---------- 6. Hero ---------- */
+.hero {
+  padding-block: var(--space-7) var(--space-6);
+  background: linear-gradient(180deg, var(--cream) 0%, var(--white) 100%);
+}
+
+.hero h1 {
+  max-width: 14ch;
+}
+
+.hero .lead {
+  max-width: 44ch;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+/* ---------- 7. Buttons ---------- */
+.btn {
+  display: inline-block;
+  padding: 0.85rem 2.25rem;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background 0.35s var(--ease), color 0.35s var(--ease),
+    border-color 0.35s var(--ease);
+}
+
+.btn:hover {
+  background: var(--ink);
+  color: var(--cream);
+}
+
+.btn--gold {
+  border-color: var(--gold-deep);
+  color: var(--gold-deep);
+}
+
+.btn--gold:hover {
+  background: var(--gold-deep);
+  border-color: var(--gold-deep);
+  color: var(--white);
+}
+
+.btn--solid {
+  background: var(--ink);
+  color: var(--cream);
+}
+
+.btn--solid:hover {
+  background: var(--gold-deep);
+  border-color: var(--gold-deep);
+}
+
+.btn--block {
+  width: 100%;
+  text-align: center;
+}
+
+.link-line {
+  display: inline-block;
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--gold);
+  font-size: 0.9rem;
+  transition: color 0.3s var(--ease);
+}
+
+.link-line:hover {
+  color: var(--gold-deep);
+}
+
+/* ---------- 8. Mood — จุดสีเล็กๆ เท่านั้น ---------- */
+.mood-fresh { --mood: var(--mood-fresh); }
+.mood-sweet { --mood: var(--mood-sweet); }
+.mood-confident { --mood: var(--mood-confident); }
+.mood-romance { --mood: var(--mood-romance); }
+
+.mood-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 0.6rem;
+  border-radius: 50%;
+  background: var(--mood, var(--gold));
+  vertical-align: middle;
+}
+
+/* เส้นสั้นสีโมดใต้หัวข้อ */
+.mood-rule {
+  display: block;
+  width: 32px;
+  height: 2px;
+  margin: var(--space-2) 0;
+  background: var(--mood, var(--gold));
+  border: 0;
+}
+
+.text-center .mood-rule {
+  margin-inline: auto;
+}
+
+/* ---------- 9. Mood selector (ตัวเลือกโมด / ฟิลเตอร์) ---------- */
+.mood-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-1) var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.mood-tab {
+  padding: 0.5rem 0;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+  background: none;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  cursor: pointer;
+  transition: color 0.3s var(--ease), border-color 0.3s var(--ease);
+}
+
+.mood-tab:hover {
+  color: var(--ink);
+}
+
+.mood-tab.is-active,
+.mood-tab[aria-selected="true"] {
+  color: var(--ink);
+  border-bottom-color: var(--gold);
+}
+
+/* ---------- 10. Product card ---------- */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--space-5) var(--space-4);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  background: transparent;
+}
+
+.card__media {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--cream);
+  border: 1px solid var(--line-soft);
+}
+
+.card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s var(--ease);
+}
+
+.card:hover .card__media img {
+  transform: scale(1.03);
+}
+
+.card__body {
+  padding-top: var(--space-3);
+}
+
+.card__meta {
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.35rem;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+  letter-spacing: 0.04em;
+}
+
+.card__title {
+  margin-bottom: 0.5rem;
+  font-size: 1.2rem;
+  line-height: 1.5;
+}
+
+.card__desc {
+  margin-bottom: var(--space-2);
+  font-size: 0.875rem;
+  line-height: 1.8;
+}
+
+.card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--line-soft);
+}
+
+.price {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 500;
+  color: var(--gold-deep);
+  letter-spacing: 0.03em;
+}
+
+.price small {
+  margin-left: 0.2rem;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 300;
+  color: var(--ink-soft);
+}
+
+.tag {
+  display: inline-block;
+  padding: 0.15rem 0.75rem;
+  font-size: 0.75rem;
+  color: var(--beige-dark);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+/* ---------- 11. Feature / benefit blocks ---------- */
+.feature {
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--line);
+}
+
+.feature h3 {
+  font-size: 1.25rem;
+}
+
+.feature p {
+  font-size: 0.9375rem;
+}
+
+/* ---------- 12. Quote / review ---------- */
+.quote {
+  max-width: 52ch;
+  margin-inline: auto;
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+  font-style: italic;
+  line-height: 1.7;
+  text-align: center;
+  color: var(--ink);
+}
+
+.quote cite {
+  display: block;
+  margin-top: var(--space-2);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-style: normal;
+  color: var(--ink-soft);
+}
+
+/* ---------- 13. Forms ---------- */
+.field {
+  margin-bottom: var(--space-3);
+}
+
+.field label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+.input,
+.select,
+.textarea {
+  width: 100%;
+  padding: 0.75rem 0;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 300;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  transition: border-color 0.3s var(--ease);
+}
+
+.input:focus,
+.select:focus,
+.textarea:focus {
+  outline: none;
+  border-bottom-color: var(--gold-deep);
+}
+
+.textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+/* ---------- 14. Footer ---------- */
+.site-footer {
+  padding-block: var(--space-5) var(--space-4);
+  background: var(--cream);
+  border-top: 1px solid var(--line-soft);
+  font-size: 0.875rem;
+}
+
+.site-footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.site-footer p {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+.site-footer a:hover {
+  color: var(--gold-deep);
+}
+
+.footer-links {
+  display: flex;
+  gap: var(--space-3);
+  color: var(--ink-soft);
+}
+
+/* ---------- 15. Utilities ---------- */
+.mt-2 { margin-top: var(--space-2); }
+.mt-4 { margin-top: var(--space-4); }
+.mt-5 { margin-top: var(--space-5); }
+.mb-0 { margin-bottom: 0; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ---------- 16. Responsive ---------- */
+@media (max-width: 960px) {
+  .grid--4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .grid--3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .split {
+    gap: var(--space-4);
+  }
+}
+
+@media (max-width: 720px) {
+  :root {
+    --space-5: 3rem;
+    --space-6: 4.5rem;
+    --space-7: 6rem;
+  }
+
+  .container {
+    width: min(100% - 2.5rem, var(--container));
+  }
+
+  .grid--2,
+  .grid--3,
+  .grid--4,
+  .split {
+    grid-template-columns: 1fr;
+  }
+
+  .site-header__inner {
+    min-height: 64px;
+  }
+
+  .nav {
+    gap: var(--space-3);
+    font-size: 0.85rem;
+  }
+
+  .hero__actions {
+    flex-direction: column;
+  }
+
+  .hero__actions .btn {
+    text-align: center;
+  }
+
+  .mood-tabs {
+    gap: var(--space-1) var(--space-3);
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-4) var(--space-2);
+  }
+
+  .card__title {
+    font-size: 1.05rem;
+  }
+
+  .card__desc {
+    display: none;
+  }
+
+  .card__footer {
+    flex-wrap: wrap;
+    gap: var(--space-1);
+  }
+
+  .site-footer__inner {
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+}
+
+@media (max-width: 420px) {
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card__desc {
+    display: block;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
